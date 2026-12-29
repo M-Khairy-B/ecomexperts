@@ -1,0 +1,144 @@
+/*
+ * The design uses Gilroy, a commercial font. Urbanist (OFL) is the closest free
+ * match; size-adjust, set per weight, brings its text widths in line with the Figma ones.
+ */
+@font-face {
+  font-family: 'Urbanist Adjusted';
+  src: url('./assets/fonts/urbanist-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 103%;
+}
+@font-face {
+  font-family: 'Urbanist Adjusted';
+  src: url('./assets/fonts/urbanist-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 103%;
+}
+@font-face {
+  font-family: 'Urbanist Adjusted';
+  src: url('./assets/fonts/urbanist-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  size-adjust: 103%;
+}
+@font-face {
+  font-family: 'Urbanist Adjusted';
+  src: url('./assets/fonts/urbanist-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 103%;
+}
+@font-face {
+  font-family: 'Urbanist Adjusted';
+  src: url('./assets/fonts/urbanist-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 100%;
+}
+
+:root {
+  --purple: #4e2fd2;
+  --purple-border: rgb(78 47 210 / 70%);
+  --green: #0aa288;
+  --red: #d8392b;
+  --link: #0000ee;
+  --surface: #edf4ff;
+  --white: #fff;
+  --obsidian: #0b0d10;
+  --ink: #1f1f1f;
+  --ink-soft: rgb(31 31 31 / 75%);
+  --label: #484848;
+  --price: #575757;
+  --hairline: var(--ink);
+  --gray-200: #f0f4f7;
+  --gray-300: #e6ebf0;
+  --gray-400: #ced6de;
+  --gray-500: #a8b2bd;
+  --gray-600: #6f7882;
+  --gray-700: #525963;
+
+  color: var(--ink);
+  background: var(--white);
+  font-family: 'Urbanist Adjusted', system-ui, sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* A 0.5px line rounds up to 1px on 1x screens, so lighten it to look the same. */
+@media (resolution < 1.5dppx) {
+  :root {
+    --hairline: rgb(31 31 31 / 50%);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

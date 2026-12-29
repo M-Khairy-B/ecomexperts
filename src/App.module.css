@@ -1,0 +1,46 @@
+.page {
+  display: grid;
+  gap: 20px;
+}
+
+.title {
+  margin-top: 31px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.steps {
+  display: grid;
+  gap: 13px;
+  align-content: start;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .page {
+    gap: 29px;
+    max-width: 1244px;
+    margin: 0 auto;
+    padding: 49px 24px;
+  }
+
+  /* The design only shows this heading on phones. */
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (min-width: 1240px) {
+  .page {
+    grid-template-columns: 768px 399px;
+    align-items: start;
+    justify-content: center;
+  }
+}
