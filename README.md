@@ -1,6 +1,6 @@
 # Bundle Builder
 
-A multi-step security system builder with a live review panel. Built with React 19, TypeScript and Vite.
+A multi-step security system builder with a live review panel. Built with React 19, TypeScript, Tailwind CSS 4 and Vite.
 
 ## Run it
 
@@ -24,6 +24,7 @@ Open the URL that Vite prints (usually http://localhost:5173).
 
 - **Data:** [`src/data/catalog.json`](src/data/catalog.json) holds the steps, products, variants, prices, shipping and the starting selection. The components have no per-product markup. Prices are whole cents.
 - **State:** one reducer in [`src/lib/builder.ts`](src/lib/builder.ts) stores the open step, the active variant per product, and a quantity per line. A line is a product plus a variant, such as `cam-v4:white`. The cards and the review panel read the same quantities, so they cannot drift apart. Counts, lines and totals are calculated from that state.
+- **Styling:** Tailwind utilities in the components. The design's colors, type sizes and breakpoints are theme tokens in [`src/index.css`](src/index.css).
 - **Saving:** "Save my system for later" writes the state to `localStorage`. On load it is checked against the current catalog: unknown items are dropped and quantities are clamped.
 
 ## Decisions and tradeoffs

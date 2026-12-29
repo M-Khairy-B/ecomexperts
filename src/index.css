@@ -1,3 +1,5 @@
+@import 'tailwindcss';
+
 /*
  * The design uses Gilroy, a commercial font. Urbanist (OFL) is the closest free
  * match; size-adjust, set per weight, brings its text widths in line with the Figma ones.
@@ -39,106 +41,86 @@
   size-adjust: 100%;
 }
 
-:root {
-  --purple: #4e2fd2;
-  --purple-border: rgb(78 47 210 / 70%);
-  --green: #0aa288;
-  --red: #d8392b;
-  --link: #0000ee;
-  --surface: #edf4ff;
-  --white: #fff;
-  --obsidian: #0b0d10;
-  --ink: #1f1f1f;
-  --ink-soft: rgb(31 31 31 / 75%);
-  --label: #484848;
-  --price: #575757;
-  --hairline: var(--ink);
-  --gray-200: #f0f4f7;
-  --gray-300: #e6ebf0;
-  --gray-400: #ced6de;
-  --gray-500: #a8b2bd;
-  --gray-600: #6f7882;
-  --gray-700: #525963;
+@theme {
+  /* Layouts from the Figma file: phone, tablet (three then five cards), desktop. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 1000px;
+  --breakpoint-xl: 1240px;
 
-  color: var(--ink);
-  background: var(--white);
-  font-family: 'Urbanist Adjusted', system-ui, sans-serif;
-  font-weight: 500;
-  -webkit-font-smoothing: antialiased;
-  -webkit-text-size-adjust: 100%;
+  --font-sans: 'Urbanist Adjusted', system-ui, sans-serif;
+
+  /* Sizes only: line heights are set per element, as in the design. */
+  --text-*: initial;
+  --text-2xs: 10px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+
+  --tracking-wide: 0.6px;
+  --tracking-widest: 1.6px;
+  --leading-copy: 1.3;
+  --radius-card: 10px;
+
+  --color-*: initial;
+  --color-white: #fff;
+  --color-purple: #4e2fd2;
+  --color-purple-dark: #4127b3;
+  --color-purple-border: rgb(78 47 210 / 70%);
+  --color-purple-tint: rgb(78 47 210 / 6%);
+  --color-green: #0aa288;
+  --color-green-tint: rgb(29 240 187 / 4%);
+  --color-red: #d8392b;
+  --color-link: #0000ee;
+  --color-surface: #edf4ff;
+  --color-obsidian: #0b0d10;
+  --color-overlay: rgb(11 13 16 / 50%);
+  --color-ink: #1f1f1f;
+  --color-ink-soft: rgb(31 31 31 / 75%);
+  --color-label: #484848;
+  --color-price: #575757;
+  --color-hairline: #1f1f1f;
+  --color-gray-100: #f1f1f2;
+  --color-gray-200: #f0f4f7;
+  --color-gray-300: #e6ebf0;
+  --color-gray-400: #ced6de;
+  --color-gray-450: #ccc;
+  --color-gray-500: #a8b2bd;
+  --color-gray-600: #6f7882;
+  --color-gray-700: #525963;
 }
 
 /* A 0.5px line rounds up to 1px on 1x screens, so lighten it to look the same. */
 @media (resolution < 1.5dppx) {
   :root {
-    --hairline: rgb(31 31 31 / 50%);
+    --color-hairline: rgb(31 31 31 / 50%);
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body,
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-fieldset {
-  margin: 0;
-  padding: 0;
-}
-
-fieldset {
-  min-width: 0;
-  border: 0;
-}
-
-ul {
-  list-style: none;
-}
-
-img {
-  display: block;
-}
-
-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-}
-
-a {
-  color: var(--link);
-}
-
-:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 2px;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@layer base {
   html {
-    scroll-behavior: smooth;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-weight: 500;
+    line-height: normal;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 2px;
   }
 }
